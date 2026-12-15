@@ -1,0 +1,23 @@
+name: LetterSurvival
+version: ${project.version}
+main: com.example.lettersurvival.LetterSurvivalPlugin
+api-version: '1.21'
+author: CustomPlugin
+description: LetterSurvival for Paper 1.21.11 with 4 Teams (RED, BLUE, BLACK, WHITE), teammate-only swap, starter tools, BossBar timer, weighted letter spin, smooth void clearing, and hourly leaderboard.
+
+commands:
+  lettersurvival:
+    description: Manage, join a team, or start the Letter Survival challenge.
+    aliases: [ls]
+    usage: /<command> <join|start|stop|spin|reload>
+
+permissions:
+  lettersurvival.join:
+    description: Allows players to join a team (red, blue, black, white).
+    default: true
+  lettersurvival.start:
+    description: Allows players to start the Letter Survival challenge.
+    default: true
+  lettersurvival.admin:
+    description: Allows stopping, spinning, and reloading Letter Survival.
+    default: op

@@ -1,0 +1,76 @@
+# LetterSurvival Configuration (Paper 1.21.11)
+
+# Give STONE_AXE, STONE_PICKAXE, STONE_SWORD on first join and respawn
+give-starter-tools: true
+
+# Allow teammates to hit each other (false = no friendly fire)
+team-friendly-fire: false
+
+# How long the letter spins before landing (in ticks, 20 ticks = 1 second)
+spin-duration-ticks: 40
+
+# How many ticks between each letter change during spinning
+spin-interval-ticks: 2
+
+# Waiting countdown before each spin (300 = 5 minutes).
+# /ls start begins with this countdown first!
+delay-between-rounds-seconds: 300
+
+# Hide the waiting BossBar when countdown reaches this many seconds (120 = 2 minutes)
+bossbar-hide-at-seconds: 120
+
+# Swap teammates' locations and inventories when countdown hits this second (120 = 2 minutes; -1 to disable)
+swap-at-seconds: 120
+swap-locations: true
+swap-inventories: true
+# Minimum number of occupied item slots required to be included in the teammate swap
+min-items-to-swap: 10
+
+# How many seconds blocks stay gone before being restored back (10s)
+restore-after-seconds: 10
+
+# Smooth block clearing & restoring (blocks processed per tick to look lively without lag)
+blocks-per-tick-clear: 1200
+blocks-per-tick-restore: 2000
+
+# Horizontal radius around each player to clear down to the void (10 = 10 blocks in each direction)
+horizontal-radius: 10
+
+# How many blocks above the player's feet to also clear non-matching blocks
+clear-height-above: 10
+
+# Remove bedrock too so players fall straight into the void
+remove-bedrock: true
+
+# How block names are matched against the chosen letter:
+#   STARTS_WITH -> Matches blocks whose material name starts with the letter (e.g. 'B' -> BONE_BLOCK)
+#   ANY_WORD    -> Matches blocks if ANY word in the name starts with the letter
+match-mode: STARTS_WITH
+
+# Search time (in seconds) based on difficulty:
+difficulty-times:
+  easy: 10
+  medium: 20
+  hard: 30
+  extreme: 40
+
+# Weighted spin chance per tier (Easy: 5, Medium: 5, Hard: 1, Extreme: 0 = disabled)
+tier-weights:
+  easy: 5
+  medium: 5
+  hard: 1
+  extreme: 0
+
+# Letter difficulty tiers (Extreme letters are excluded when extreme weight is 0):
+letter-tiers:
+  easy: ["B", "C", "D", "G", "O", "S", "T", "W"]
+  medium: ["A", "F", "I", "L", "M", "P", "R"]
+  hard: ["E", "H", "J", "K", "N", "Y"]
+  extreme: ["Q", "U", "V", "X", "Z"]
+
+# Hourly least-deaths leaderboard interval (3600 = 1 hour)
+leaderboard-interval-seconds: 3600
+reset-deaths-hourly: false
+
+# Optional: restrict to specific world names (leave empty [] for all worlds)
+enabled-worlds: []
